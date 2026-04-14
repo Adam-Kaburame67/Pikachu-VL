@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? ⚡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ffd7e0 0%, #ffe5b4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .pikachu {
+            font-size: 120px;
+            animation: bounce 1s infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            color: #ff1744;
+            font-size: 3em;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .question {
+            font-size: 2em;
+            color: #333;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1744 100%);
+            color: white;
+            transform-origin: center;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 23, 68, 0.4);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #9e9e9e 0%, #616161 100%);
+            color: white;
+        }
+
+        #noBtn:hover {
+            background: linear-gradient(135deg, #757575 0%, #424242 100%);
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 6s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .success {
+            display: none;
+            font-size: 2.5em;
+            color: #ff1744;
+            margin-top: 30px;
+            animation: celebrate 0.5s ease-in-out;
+        }
+
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .spark {
+            display: inline-block;
+            animation: sparkle 1s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <div class="pikachu">⚡ (◕‿◕) ⚡</div>
+        <h1>Pika Pika! 💛</h1>
+        <div style="font-size: 1.8em; color: #ff1744; font-style: italic; margin: 15px 0;">Mon coeur 💕</div>
+        <div class="question">Will you be my Valentine?</div>
+        <div style="font-size: 1.3em; color: #666; margin-top: 10px;">- Adam 💕</div>
+        
+        <div class="buttons">
+            <button class="btn" id="yesBtn" onclick="sayYes()">Yes! 💕</button>
+            <button class="btn" id="noBtn" onclick="sayNo()">No</button>
+        </div>
+        
+        <div class="success" id="success">
+            <span class="spark">✨</span> Yay! You made Pikachu so happy! <span class="spark">✨</span>
+            <br>
+            💛⚡💕 I love you! 💕⚡💛
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '💛';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 7000);
+        }
+
+        setInterval(createHeart, 300);
+
+        function sayNo() {
+            noCount++;
+            
+            // Make yes button bigger
+            const newSize = 1 + (noCount * 0.5);
+            yesBtn.style.transform = `scale(${newSize})`;
+            yesBtn.style.fontSize = (1.5 + noCount * 0.3) + 'em';
+            
+            // Make no button smaller and eventually hide it
+            if (noCount >= 5) {
+                noBtn.style.display = 'none';
+            } else {
+                const noSize = 1 - (noCount * 0.15);
+                noBtn.style.transform = `scale(${noSize})`;
+            }
+            
+            // Change button text
+            const messages = [
+                "Are you sure?",
+                "Really? 🥺",
+                "Pikachu is sad...",
+                "Please? 💛",
+                "Last chance!"
+            ];
+            
+            if (noCount <= messages.length) {
+                noBtn.textContent = messages[noCount - 1];
+            }
+        }
+
+        function sayYes() {
+            document.querySelector('.question').style.display = 'none';
+            document.querySelector('.buttons').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            document.querySelector('.pikachu').textContent = '⚡ (ɔ◔‿◔)ɔ ♥ ⚡';
+            
+            // Create celebration hearts
+            for (let i = 0; i < 30; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
